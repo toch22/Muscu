@@ -1,0 +1,26 @@
+IRON LOG — première version
+
+Contenu :
+- index.html : application complète
+- manifest.json : configuration d'installation PWA
+- sw.js : cache hors connexion
+
+Données :
+- enregistrées localement dans le navigateur (localStorage)
+- export JSON disponible dans Réglages
+- exportez régulièrement une sauvegarde
+
+Utilisation immédiate sur ordinateur :
+- Ouvrir index.html dans un navigateur récent.
+
+Installation sur iPhone :
+1. Publier gratuitement le contenu du dossier sur un hébergement statique HTTPS (par exemple GitHub Pages).
+2. Ouvrir l'adresse du site dans Safari.
+3. Partager > Ajouter à l'écran d'accueil.
+4. Lancer Iron Log depuis l'icône.
+
+Important :
+- Le service worker et l'installation PWA nécessitent HTTPS (ou localhost).
+- Les données ne sont pas synchronisées entre appareils.
+- Ne supprimez pas les données du site/navigateur sans avoir exporté une sauvegarde.
+- Le bouton ChatGPT prépare un compte rendu à copier/coller ; il ne transmet pas automatiquement les données.

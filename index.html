@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f5f7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Iron Log">
+<link rel="manifest" href="manifest.json">
+<title>Iron Log</title>
+<style>
+:root{color-scheme:light;--bg:#f5f5f7;--card:#fff;--soft:#f0f0f2;--text:#171719;--muted:#77777e;--line:#e4e4e8;--accent:#2878e5;--accent-soft:#e8f1ff;--green:#238653;--shadow:0 3px 14px rgba(0,0,0,.045)}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101012;--card:#1c1c1f;--soft:#29292e;--text:#f5f5f7;--muted:#a1a1aa;--line:#34343a;--accent:#78aaff;--accent-soft:#26364e;--green:#58c58a;--shadow:0 3px 14px rgba(0,0,0,.15)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;letter-spacing:-.015em;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:0 auto;padding:env(safe-area-inset-top) 16px calc(92px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 20px}.brand{font-size:27px;font-weight:750;letter-spacing:-1.3px}.brand span{color:var(--accent)}.sub{font-size:12px;color:var(--muted);margin-top:3px}
+.iconbtn{border:0;background:var(--card);color:var(--text);width:42px;height:42px;border-radius:50%;box-shadow:var(--shadow);font-size:18px}
+h1{font-size:30px;letter-spacing:-1px;margin:4px 0 5px}h2{font-size:20px;letter-spacing:-.5px;margin:0}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+.hero{background:var(--card);border-radius:24px;padding:20px;box-shadow:var(--shadow);margin-bottom:18px}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.primary{border:0;background:var(--accent);color:white;border-radius:14px;padding:14px 18px;font-weight:650;width:100%;font-size:15px}.secondary{border:0;background:var(--accent-soft);color:var(--accent);border-radius:12px;padding:11px 14px;font-weight:600}.quiet{border:0;background:transparent;color:var(--accent);padding:8px 4px;font-weight:600}.danger{color:#d94b4b}.session-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 22px}.session-card{background:var(--card);border:1.5px solid transparent;border-radius:20px;padding:17px;text-align:left;color:var(--text);box-shadow:var(--shadow);min-height:120px}.session-card.active{border-color:var(--accent);background:var(--accent-soft)}.number{font-size:11px;color:var(--muted);font-weight:700}.session-name{font-size:20px;font-weight:750;margin:12px 0 5px}.session-desc{font-size:12px;color:var(--muted);line-height:1.35}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 12px}.exercise{background:var(--card);border-radius:20px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}.exercise-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.exercise-title{font-size:17px;font-weight:700;line-height:1.25;flex:1}.target{font-size:12px;color:var(--muted);margin-top:5px}.mini-actions{display:flex;gap:5px}.mini{border:0;background:var(--soft);color:var(--muted);border-radius:10px;width:34px;height:34px;font-size:15px}
+.unitrow{display:flex;align-items:center;justify-content:space-between;margin:15px 0 9px;gap:8px}.unit-select{background:var(--soft);border:0;color:var(--text);border-radius:10px;padding:8px 10px;font-size:12px;max-width:170px}
+.set-head,.set-row{display:grid;grid-template-columns:42px 1fr 1fr 34px;gap:8px;align-items:center}.set-head{font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;padding:0 2px 7px}.set-row{margin:7px 0}.set-num{font-size:13px;color:var(--muted);text-align:center}.cell{width:100%;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;padding:11px 5px;text-align:center;font-size:16px;font-weight:650;outline:none}.cell:focus,.name-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}.remove-set{border:0;background:transparent;color:var(--muted);font-size:18px}.addset{font-size:13px;margin-top:8px}.note{width:100%;margin-top:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;padding:10px;font-size:13px}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(20px);border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5}.navinner{max-width:600px;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.navbtn{border:0;background:transparent;color:var(--muted);padding:7px 3px;font-size:11px;font-weight:600;border-radius:12px}.navbtn.active{color:var(--accent);background:var(--accent-soft)}.navbtn b{display:block;font-size:19px;margin-bottom:3px;font-weight:500}
+.panel{background:var(--card);border-radius:18px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}.history-item{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.history-item:last-child{border:0}.pill{font-size:11px;background:var(--soft);border-radius:20px;padding:6px 9px;color:var(--muted)}
+.field{display:flex;flex-direction:column;gap:7px;margin:14px 0}.field label{font-size:13px;color:var(--muted)}.field input,.field select{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text)}
+.modalback{position:fixed;inset:0;background:#0008;z-index:10;display:flex;align-items:flex-end;justify-content:center}.modal{background:var(--card);width:100%;max-width:600px;border-radius:24px 24px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}.modal h2{margin-bottom:16px}.name-input{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;padding:10px;width:100%;font-weight:650}
+.empty{padding:30px 12px;text-align:center;color:var(--muted)}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}.day{aspect-ratio:1;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:12px;position:relative}.day.done:after{content:"";position:absolute;bottom:4px;width:5px;height:5px;background:var(--green);border-radius:50%}.day.today{outline:2px solid var(--accent)}.monthbar{display:flex;justify-content:space-between;align-items:center}.hidden{display:none!important}
+@media(min-width:650px){.app{padding-top:20px}.session-grid{grid-template-columns:repeat(4,1fr)}.modalback{align-items:center}.modal{border-radius:24px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">IRON <span>LOG</span></div><div class="sub">Ton carnet d'entraînement</div></div><button class="iconbtn" id="themeBtn" aria-label="Changer le thème">◐</button></header>
+<main id="main"></main>
+</div>
+<nav class="bottomnav"><div class="navinner">
+<button class="navbtn active" data-tab="home"><b>⌂</b>Accueil</button>
+<button class="navbtn" data-tab="history"><b>▦</b>Historique</button>
+<button class="navbtn" data-tab="settings"><b>⚙</b>Réglages</button>
+</div></nav>
+<div id="modalroot"></div>
+<script>
+const initial = [
+ {id:"push",name:"PUSH",desc:"Pectoraux · Épaules · Triceps",ex:[
+  ["DC machine convergente prise neutre","3×8–10","total",[[70,10],[70,8],[70,8]]],
+  ["DC Smith incliné","3×8","total",[[40,10],[40,8],[40,8]]],
+  ["Écarté poulie haute, buste droit vers le bas","3×10–12","total",[[17.5,10],[17.5,10],[17.5,10]]],
+  ["Développé militaire","3×6–8","total",[[44,8],[44,8],[44,8]]],
+  ["Élévation latérale poulie cuff","3×12–15","par bras",[[5,15],[5,15],[5,15]]],
+  ["Triceps extension cuff de face","3×10–15","total",[[40,11],[40,11],[40,11]]],
+  ["Triceps extension corde dos poulie","3×10–15","total",[[45,9],[45,9],[45,8]]]
+ ]},
+ {id:"pull",name:"PULL",desc:"Dos · Biceps",ex:[
+  ["Tractions lestées","3×8","lest ajouté",[[10,10],[10,9],[10,8]]],
+  ["Rowing planche","3×10","total",[[60,10],[60,9],[60,9]]],
+  ["Tirage horizontal unilatéral poulie milieu","3×10","par bras",[[52.5,10],[52.5,10],[52.5,10]]],
+  ["Curl poulie","3×10–12","total",[[22.5,11],[22.5,10],[22.5,10]]],
+  ["Curl pupitre","3×10–12","total",[[19,8],[19,8],[19,8]]],
+  ["Extensions lombaires en superset","3×10","poids du corps",[[null,10],[null,10],[null,10]]]
+ ]},
+ {id:"mobility",name:"MOBILITÉ",desc:"Épaules · Triceps · Abdominaux",ex:[
+  ["Extension triceps cuff","3×10–12","total",[[57.5,12],[57.5,11],[57.5,11]]],
+  ["Élévation latérale poulie","3×12–15","total",[[11,12],[11,12],[11,12]]],
+  ["Extension corde de dos","3×10–12","total",[[42.5,11],[42.5,11],[42.5,11]]],
+  ["Arrière épaules poulie haute en double","3×12–15","total",[[12.5,12],[12.5,12],[12.5,12]]],
+  ["Exercice cou sur banc","À compléter","poids du corps",[]],
+  ["Abdos relevé de jambes suspendu","À compléter","poids du corps",[]],
+  ["Crunch incliné","À compléter","poids du corps",[]]
+ ]},
+ {id:"legs",name:"LEGS",desc:"Jambes · Mollets · Bras",ex:[
+  ["Squat classique à la barre","3×10","total",[[70,9],[70,9],[70,9]]],
+  ["Leg extension (position 2 – 8–13)","3×10","total",[[27.5,11],[27.5,11],[27.5,11]]],
+  ["Leg curl","3×10–12","total",[[27.5,11],[27.5,11],[27.5,11]]],
+  ["Extension mollets haltères sur step","3×12–15","par bras",[[16,14],[16,14],[14,15]]],
+  ["Hammer curl","3×8–10","par bras",[[16,8],[16,8],[16,8]]],
+  ["RDL haltères","3×10–12","par bras",[[18,14],[18,14],[18,14]]],
+  ["Curl pupitre à la barre","3×8–10","total",[[19,8],[19,8],[19,8]]],
+  ["Planche Copenhagen – adducteurs","3×45 s","poids du corps",[[null,45],[null,45],[null,45]]]
+ ]}
+];
+const clone=x=>JSON.parse(JSON.stringify(x));
+let state=load();
+function load(){try{const s=JSON.parse(localStorage.getItem("ironlog-v1"));if(s&&s.sessions)return s}catch(e){}return {sessions:clone(initial),next:0,history:[],theme:"light"}}
+function save(){localStorage.setItem("ironlog-v1",JSON.stringify(state))}
+let tab="home", active=null, draft=null;
+const main=document.getElementById("main");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function fmt(n){return n===null||n===""?"":String(n).replace(".",",")}
+function setTheme(){document.documentElement.dataset.theme=state.theme;document.querySelector('meta[name="theme-color"]').content=state.theme==="dark"?"#101012":"#f5f5f7"}
+function render(){
+ setTheme();document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+ if(tab==="home")renderHome();else if(tab==="history")renderHistory();else renderSettings();
+}
+function renderHome(){
+ const s=state.sessions[state.next];
+ main.innerHTML=`<div class="eyebrow">Ton programme</div><h1>Bonjour.</h1><p class="muted" style="margin:0 0 15px">Prêt pour ta prochaine séance ?</p>
+ <div class="hero"><div class="eyebrow">Prochaine séance · ${state.next+1}/4</div><h1>${esc(s.name)}</h1><div class="muted">${esc(s.desc)}</div><button class="primary" style="margin-top:18px" id="start">Commencer ${esc(s.name)} →</button></div>
+ <div class="section-head"><h2>Ton cycle</h2><span class="small">En boucle</span></div><div class="session-grid">${state.sessions.map((x,i)=>`<button class="session-card ${i===state.next?"active":""}" data-session="${i}"><div class="number">SÉANCE 0${i+1}</div><div class="session-name">${esc(x.name)}</div><div class="session-desc">${esc(x.desc)}</div></button>`).join("")}</div>
+ <div class="section-head"><h2>Dernière activité</h2><button class="quiet" id="seeHistory">Tout voir</button></div>
+ ${state.history.length?`<div class="panel">${historyRow(state.history[0])}</div>`:`<div class="panel empty">Tes séances terminées apparaîtront ici.</div>`}`;
+ document.getElementById("start").onclick=()=>startSession(state.next);
+ document.querySelectorAll("[data-session]").forEach(b=>b.onclick=()=>startSession(+b.dataset.session));
+ document.getElementById("seeHistory").onclick=()=>{tab="history";render()};
+}
+function startSession(i){active=i;draft=clone(state.sessions[i]);renderWorkout()}
+function renderWorkout(){
+ const s=draft;
+ main.innerHTML=`<button class="quiet" id="back">‹ Retour</button><div class="eyebrow">Séance ${active+1}/4 · En cours</div><h1>${esc(s.name)}</h1><p class="muted">${esc(s.desc)}</p>
+ <div id="exlist">${s.ex.map((e,i)=>exerciseHTML(e,i)).join("")}</div>
+ <button class="secondary" style="width:100%;margin:8px 0 18px" id="addEx">＋ Ajouter un exercice</button>
+ <div class="panel"><div class="eyebrow">Fin d'entraînement</div><p class="small">La séance sera datée et ajoutée à ton historique. Tes dernières valeurs seront proposées la prochaine fois.</p><button class="primary" id="finish">Terminer la séance</button></div>`;
+ document.getElementById("back").onclick=()=>{if(confirm("Quitter cette séance ? Les modifications non terminées seront perdues.")){active=null;draft=null;tab="home";render()}};
+ document.getElementById("addEx").onclick=()=>{draft.ex.push(["Nouvel exercice","À compléter","total",[]]);renderWorkout();document.querySelectorAll(".exercise")[draft.ex.length-1]?.scrollIntoView({behavior:"smooth"})};
+ document.getElementById("finish").onclick=finish;
+ bindExerciseEvents();
+}
+function exerciseHTML(e,i){
+ const rows=e[3].map((r,j)=>`<div class="set-row"><div class="set-num">${j+1}</div><input class="cell" inputmode="decimal" aria-label="Charge série ${j+1}" placeholder="—" value="${fmt(r[0])}" data-i="${i}" data-j="${j}" data-k="0"><input class="cell" inputmode="numeric" aria-label="Répétitions série ${j+1}" placeholder="—" value="${fmt(r[1])}" data-i="${i}" data-j="${j}" data-k="1"><button class="remove-set" data-remove="${i},${j}" aria-label="Supprimer la série">×</button></div>`).join("");
+ return `<article class="exercise" data-ex="${i}"><div class="exercise-top"><div style="flex:1"><input class="name-input" data-name="${i}" value="${esc(e[0])}" aria-label="Nom de l'exercice"><div class="target">${esc(e[1])}</div></div><div class="mini-actions"><button class="mini" data-rename="${i}" title="Modifier le nom">✎</button><button class="mini" data-delete="${i}" title="Supprimer l'exercice">⋯</button></div></div>
+ <div class="unitrow"><span class="small">Type de charge</span><select class="unit-select" data-unit="${i}">${["total","par bras","lest ajouté","poids du corps"].map(u=>`<option ${e[2]===u?"selected":""} value="${u}">${u==="total"?"Exercice complet":u==="par bras"?"Par bras":u==="lest ajouté"?"Lest ajouté":"Poids du corps"}</option>`).join("")}</select></div>
+ <div class="set-head"><span>Série</span><span>Charge · kg</span><span>Rép. / sec.</span><span></span></div>${rows}
+ <button class="quiet addset" data-addset="${i}">＋ Ajouter une série</button></article>`;
+}
+function bindExerciseEvents(){
+ document.querySelectorAll("[data-name]").forEach(el=>el.onchange=()=>{draft.ex[+el.dataset.name][0]=el.value;});
+ document.querySelectorAll("[data-unit]").forEach(el=>el.onchange=()=>{draft.ex[+el.dataset.unit][2]=el.value;});
+ document.querySelectorAll("[data-i][data-j]").forEach(el=>el.onchange=()=>{let e=draft.ex[+el.dataset.i],r=e[3][+el.dataset.j];r[+el.dataset.k]=el.value===""?null:Number(el.value.replace(",","."));});
+ document.querySelectorAll("[data-addset]").forEach(el=>el.onclick=()=>{const e=draft.ex[+el.dataset.addset];const last=e[3].at(-1);e[3].push(last?[last[0],last[1]]:[null,null]);renderWorkout()});
+ document.querySelectorAll("[data-remove]").forEach(el=>el.onclick=()=>{const [i,j]=el.dataset.remove.split(",").map(Number);draft.ex[i][3].splice(j,1);renderWorkout()});
+ document.querySelectorAll("[data-delete]").forEach(el=>el.onclick=()=>{const i=+el.dataset.delete;if(confirm("Supprimer cet exercice de la séance ?")){draft.ex.splice(i,1);renderWorkout()}});
+ document.querySelectorAll("[data-rename]").forEach(el=>el.onclick=()=>document.querySelector(`[data-name="${el.dataset.rename}"]`).focus());
+}
+function finish(){
+ // Collect current visible values before archiving.
+ document.querySelectorAll("[data-name]").forEach(el=>draft.ex[+el.dataset.name][0]=el.value);
+ document.querySelectorAll("[data-unit]").forEach(el=>draft.ex[+el.dataset.unit][2]=el.value);
+ document.querySelectorAll("[data-i][data-j]").forEach(el=>{let e=draft.ex[+el.dataset.i],r=e[3][+el.dataset.j];r[+el.dataset.k]=el.value===""?null:Number(el.value.replace(",","."))});
+ const now=new Date(),date=now.toISOString();
+ const entry={id:Date.now(),sessionId:draft.id,name:draft.name,date,ex:clone(draft.ex)};
+ state.history.unshift(entry);
+ state.sessions[active]=clone(draft);state.next=(active+1)%4;save();
+ active=null;draft=null;tab="history";render();
+ openReport(entry);
+}
+function reportText(entry){
+ let out=`COMPTE RENDU MUSCULATION — ${entry.name}\nDate : ${new Date(entry.date).toLocaleString("fr-FR")}\n\n`;
+ entry.ex.forEach(e=>{out+=`${e[0]} (${e[2]})\n`;if(!e[3].length)out+="  Valeurs non renseignées\n";e[3].forEach((r,i)=>out+=`  Série ${i+1} : ${r[0]===null||r[0]===""?"—":r[0]+" kg"} × ${r[1]??"—"}\n`);out+="\n"});
+ out+="Merci d'analyser cette séance : volume, intensité, évolution par rapport aux précédentes séances disponibles, et pistes de progression. Ne conclus pas à une progression ou régression sur une seule séance.";
+ return out;
+}
+function openReport(entry){
+ const root=document.getElementById("modalroot");root.innerHTML=`<div class="modalback"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Séance enregistrée ✓</h2><button class="iconbtn" id="closeModal">×</button></div><p class="muted small">${esc(entry.name)} · ${new Date(entry.date).toLocaleString("fr-FR")}</p><p>Ton compte rendu est prêt. Copie-le puis colle-le dans ChatGPT pour demander une analyse.</p><button class="primary" id="copyReport">Copier le compte rendu</button><button class="secondary" style="width:100%;margin-top:10px" id="openGPT">Ouvrir ChatGPT ↗</button><button class="quiet" style="width:100%;margin-top:8px" id="close2">Plus tard</button></div></div>`;
+ const close=()=>root.innerHTML="";document.getElementById("closeModal").onclick=close;document.getElementById("close2").onclick=close;
+ document.getElementById("copyReport").onclick=async()=>{try{await navigator.clipboard.writeText(reportText(entry));document.getElementById("copyReport").textContent="Compte rendu copié ✓"}catch(e){const t=document.createElement("textarea");t.value=reportText(entry);root.querySelector(".modal").append(t);t.select();document.execCommand("copy");t.remove();document.getElementById("copyReport").textContent="Compte rendu copié ✓"}};
+ document.getElementById("openGPT").onclick=()=>window.open("https://chatgpt.com/","_blank");
+}
+function historyRow(h){return `<div class="history-item"><div><strong>${esc(h.name)}</strong><div class="small">${new Date(h.date).toLocaleDateString("fr-FR")} · ${h.ex.length} exercices</div></div><span class="pill">${h.ex.reduce((n,e)=>n+e[3].length,0)} séries</span></div>`}
+function renderHistory(){
+ const now=new Date(),month=now.getMonth(),year=now.getFullYear();const days=new Date(year,month+1,0).getDate(),first=new Date(year,month,1).getDay();const offsets=(first+6)%7;
+ const done=new Set(state.history.filter(h=>{let d=new Date(h.date);return d.getMonth()===month&&d.getFullYear()===year}).map(h=>new Date(h.date).getDate()));
+ main.innerHTML=`<div class="eyebrow">Ton activité</div><h1>Historique</h1><div class="panel"><div class="monthbar"><h2>${now.toLocaleDateString("fr-FR",{month:"long",year:"numeric"})}</h2><span class="pill">${done.size} jour(s) actif(s)</span></div><div class="calendar">${["L","M","M","J","V","S","D"].map(x=>`<div class="small" style="text-align:center;padding:7px">${x}</div>`).join("")}${Array(offsets).fill("<div></div>").join("")}${Array.from({length:days},(_,i)=>`<div class="day ${done.has(i+1)?"done":""} ${i+1===now.getDate()?"today":""}">${i+1}</div>`).join("")}</div><p class="small">Un point vert indique une journée avec une séance terminée.</p></div><div class="section-head"><h2>Séances terminées</h2><span class="small">${state.history.length} au total</span></div>${state.history.length?`<div class="panel">${state.history.map(historyRow).join("")}</div>`:`<div class="panel empty">Aucune séance enregistrée pour le moment.</div>`}`;
+}
+function renderSettings(){
+ main.innerHTML=`<div class="eyebrow">Préférences</div><h1>Réglages</h1><div class="panel"><h2>Apparence</h2><p class="small">Choisis le thème de l'application.</p><div style="display:flex;gap:9px;margin-top:14px"><button class="secondary" id="light" style="flex:1">☀ Clair</button><button class="secondary" id="dark" style="flex:1">☾ Sombre</button></div></div><div class="panel"><h2>Sauvegarde</h2><p class="small">Tes séances et ton historique sont enregistrés sur cet appareil. Exporte régulièrement une copie de tes données.</p><button class="primary" id="export">Exporter mes données</button><label class="secondary" style="display:block;text-align:center;margin-top:10px;cursor:pointer">Importer une sauvegarde<input type="file" id="import" accept="application/json" hidden></label></div><div class="panel"><h2>Programme</h2><p class="small">Ordre du cycle : PUSH → PULL → MOBILITÉ → LEGS → PUSH.</p><button class="quiet danger" id="reset">Réinitialiser le programme initial</button></div><p class="small" style="text-align:center;margin:25px 0">IRON LOG · Données stockées localement sur cet appareil.</p>`;
+ document.getElementById("light").onclick=()=>{state.theme="light";save();render()};document.getElementById("dark").onclick=()=>{state.theme="dark";save();render()};
+ document.getElementById("export").onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="iron-log-sauvegarde.json";a.click();URL.revokeObjectURL(url)};
+ document.getElementById("import").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const v=JSON.parse(await f.text());if(!v.sessions||!v.history)throw Error();state=v;save();render();alert("Sauvegarde importée.")}catch(err){alert("Fichier de sauvegarde invalide.")}};
+ document.getElementById("reset").onclick=()=>{if(confirm("Réinitialiser les quatre séances ? Ton historique sera conservé.")){const hist=state.history;state.sessions=clone(initial);state.next=0;state.history=hist;save();render()}};
+}
+document.querySelectorAll(".navbtn").forEach(b=>b.onclick=()=>{if(active!==null)return;tab=b.dataset.tab;render()});
+document.getElementById("themeBtn").onclick=()=>{state.theme=state.theme==="dark"?"light":"dark";save();render()};
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+render();
+</script>
+</body></html>

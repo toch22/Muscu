@@ -1,0 +1,10 @@
+{
+  "name": "Iron Log — Suivi musculation",
+  "short_name": "Iron Log",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f5f7",
+  "theme_color": "#f5f5f7",
+  "description": "Carnet de musculation personnel, hors connexion.",
+  "icons": []
+}
