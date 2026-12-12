@@ -1,0 +1,22 @@
+IRON LOG — CORRECTIF D'ICÔNE iPHONE
+
+IMPORTANT : ce dossier contient l'application complète et ses icônes avec de nouveaux noms de fichiers
+pour éviter que Safari réutilise l'ancienne icône générique « i ».
+
+INSTALLATION SUR GITHUB :
+1. Ouvrir le dépôt GitHub iron-log.
+2. Ajouter / téléverser TOUS les fichiers de ce dossier à la racine du dépôt
+   (au même niveau que index.html), en remplaçant les fichiers portant le même nom.
+3. Valider les modifications (Commit changes).
+4. Attendre la fin de la publication GitHub Pages.
+
+MISE À JOUR SUR IPHONE :
+1. Avant toute manipulation, exporter une sauvegarde JSON depuis Iron Log si des séances sont enregistrées.
+2. Supprimer l'ancienne icône Iron Log de l'écran d'accueil.
+3. Ouvrir dans Safari l'adresse GitHub Pages.
+4. Vérifier l'icône en ouvrant directement :
+   https://VOTRE-PSEUDO.github.io/iron-log/iron-log-apple-icon-v3.png
+   L'image de l'haltère doit s'afficher.
+5. Revenir à la page d'accueil du site, puis Partager > Sur l'écran d'accueil > Ajouter.
+
+NE PAS effacer les données de Safari ni les données du site : cela pourrait supprimer les séances stockées localement.
