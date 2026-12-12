@@ -1,26 +1,23 @@
-IRON LOG — première version
+IRON LOG — VERSION AVEC ICÔNE PERSONNALISÉE
 
-Contenu :
+Contenu à publier à la racine du dépôt GitHub :
 - index.html : application complète
-- manifest.json : configuration d'installation PWA
-- sw.js : cache hors connexion
+- manifest.json : configuration PWA et icônes
+- sw.js : fonctionnement hors connexion et mise à jour du cache
+- apple-touch-icon.png : icône utilisée par Safari sur iPhone
+- icon-192.png et icon-512.png : icônes PWA
+- icon-1024.png : version haute résolution de l’icône
 
-Données :
-- enregistrées localement dans le navigateur (localStorage)
-- export JSON disponible dans Réglages
-- exportez régulièrement une sauvegarde
+INSTALLATION / MISE À JOUR SUR GITHUB
+1. Décompressez ce ZIP sur votre PC.
+2. Ouvrez votre dépôt GitHub iron-log.
+3. Pour chaque fichier du dossier, téléversez-le à la racine du dépôt (au même niveau que index.html).
+4. Si GitHub demande de remplacer un fichier existant, confirmez le remplacement.
+5. Validez les modifications (Commit changes).
+6. Attendez la fin du déploiement GitHub Pages.
+7. Sur iPhone, ouvrez le site dans Safari. Si l’ancienne icône reste affichée, supprimez l’ancien raccourci de l’écran d’accueil, rechargez le site puis Partager > Sur l’écran d’accueil > Ajouter.
 
-Utilisation immédiate sur ordinateur :
-- Ouvrir index.html dans un navigateur récent.
+IMPORTANT POUR LES DONNÉES
+Les séances enregistrées sont stockées localement dans Safari / l’application sur l’iPhone, et non dans les fichiers GitHub. Le remplacement des fichiers du site ne doit pas effacer ces données. N’effacez pas les données du site dans Safari et exportez régulièrement une sauvegarde JSON depuis Réglages.
 
-Installation sur iPhone :
-1. Publier gratuitement le contenu du dossier sur un hébergement statique HTTPS (par exemple GitHub Pages).
-2. Ouvrir l'adresse du site dans Safari.
-3. Partager > Ajouter à l'écran d'accueil.
-4. Lancer Iron Log depuis l'icône.
-
-Important :
-- Le service worker et l'installation PWA nécessitent HTTPS (ou localhost).
-- Les données ne sont pas synchronisées entre appareils.
-- Ne supprimez pas les données du site/navigateur sans avoir exporté une sauvegarde.
-- Le bouton ChatGPT prépare un compte rendu à copier/coller ; il ne transmet pas automatiquement les données.
+Les fichiers doivent être déposés directement à la racine du dépôt, pas dans un sous-dossier. L’adresse GitHub Pages reste normalement https://VOTRE-PSEUDO.github.io/iron-log/.
